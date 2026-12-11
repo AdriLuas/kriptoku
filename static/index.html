@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KriptoKu — Rupiah Crypto Companion</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="topbar">
+      <div class="logo">Kripto<span>Ku</span></div>
+      <button id="langToggle" class="ghost" type="button">EN</button>
+    </div>
+    <h1 data-i18n="title">Harga kripto Solana, dalam Rupiah.</h1>
+    <p class="sub" data-i18n="subtitle">Tanpa hitung kurs dolar. Lihat harga token ekosistem Solana langsung dalam rupiah, hitung berapa token yang kamu dapat untuk uangmu, dan pantau token favoritmu dengan bahasa sederhana.</p>
+    <p class="stamp" id="stamp">Memuat data live dari CoinGecko…</p>
+  </header>
+
+  <section>
+    <h2 data-i18n="prices_h">Harga live (Rupiah)</h2>
+    <div id="cards" class="cards"><p class="muted" data-i18n="loading">Memuat…</p></div>
+    <p class="muted small" data-i18n="tap_hint">Ketuk kartu untuk memilih token. Ketuk ☆ untuk memasukkan ke pantauan.</p>
+  </section>
+
+  <section class="panel" id="quotePanel">
+    <h2 data-i18n="quote_h">Berapa token untuk uangku?</h2>
+    <div class="quote-row">
+      <label><span data-i18n="quote_amount">Saya punya</span>
+        <span class="money"><span>Rp</span><input id="idrInput" type="text" inputmode="numeric" value="100.000"></span>
+      </label>
+      <label><span data-i18n="quote_token">Token</span>
+        <select id="tokenSelect"></select>
+      </label>
+      <div class="quick">
+        <button type="button" data-amt="10000">10 rb</button>
+        <button type="button" data-amt="50000">50 rb</button>
+        <button type="button" data-amt="100000">100 rb</button>
+        <button type="button" data-amt="500000">500 rb</button>
+        <button type="button" data-amt="1000000">1 jt</button>
+      </div>
+    </div>
+    <div id="quoteResult" class="quote-result"></div>
+    <p class="muted small" data-i18n="quote_note">Estimasi di harga pasar CoinGecko saat ini, sebelum biaya &amp; selisih harga (spread) bursa/DEX. Harga bergerak setiap detik — jumlah akhir bisa berbeda. Bukan saran finansial.</p>
+  </section>
+
+  <section class="panel">
+    <h2><span data-i18n="detail_h">Detail</span>: <span id="detailName">SOL</span></h2>
+    <canvas id="spark" width="1120" height="240"></canvas>
+    <p class="muted small" id="sparkNote"></p>
+    <div id="poolInfo" class="pool"></div>
+  </section>
+
+  <section class="panel">
+    <h2 data-i18n="watch_h">Pantauanku</h2>
+    <div id="watchlist"></div>
+  </section>
+
+  <section class="panel">
+    <h2 data-i18n="share_h">Kartu harga untuk dibagikan</h2>
+    <div id="shareCard" class="share-card"></div>
+    <div class="share-actions">
+      <button id="copyBtn" type="button" data-i18n="copy_btn">Salin teks (WhatsApp / X)</button>
+      <span id="copyMsg" class="muted small"></span>
+    </div>
+    <pre id="shareText" class="share-text"></pre>
+  </section>
+
+  <footer>
+    <p data-i18n="footer">Data harga: CoinGecko API (vs_currency=idr). Info pool Solana: GeckoTerminal (dataset onchain CoinGecko). Aplikasi hanya membaca data publik — tidak ada dompet, tidak ada transaksi. Bukan saran finansial; kripto berisiko tinggi.</p>
+    <button id="refreshBtn" class="ghost" type="button" data-i18n="refresh">↻ Muat ulang harga</button>
+  </footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
